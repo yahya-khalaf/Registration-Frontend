@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# TeleMed Registration Frontend
 
-## Getting Started
+The patient sign-up page of a telemedicine web app, built with Next.js 14, TypeScript and Tailwind CSS. Patients enter their details, verify with a one-time code, and are registered through the [Registration-server](https://github.com/yahya-khalaf/Registration-server) API.
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js-14-black) ![TypeScript](https://img.shields.io/badge/TypeScript-blue) ![Tailwind](https://img.shields.io/badge/Tailwind-CSS-38B2AC)
+
+Live demo: [student-name-student-id.vercel.app](https://student-name-student-id.vercel.app)
+
+## Features
+
+- Sign-up form with field validation (name, email, phone, gender, password rule).
+- One-time code (OTP) dialog before the account is created.
+- Toast messages for success and errors.
+- Responsive layout with a navigation bar.
+
+## Run locally
+
+Requirements: Node.js 18 or newer.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/yahya-khalaf/Registration-Frontend.git
+cd Registration-Frontend
+npm install
+echo 'NEXT_PUBLIC_SERVER_NAME=http://localhost:4000/' > .env.local
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`NEXT_PUBLIC_SERVER_NAME` is the base URL of the registration API, ending with `/`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+```text
+app/                     Next.js App Router (layout, page, styles)
+components/auth/         SignupForm, OTPDialog, InputComponent
+components/navbarComp/   Navigation bar
+context/ToastContext.tsx Toast notifications
+mocks/                   Sample data for development
+public/assets/           Images and icons
+```
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+| Command | What it does |
+| :--- | :--- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | Lint the code |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Developer
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Developed by **Yahya Alariny**. Questions or collaboration: [yahya.alariny.org](https://yahya.alariny.org/).
